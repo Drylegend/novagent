@@ -1,0 +1,236 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+
+\title{NOVAGENT: Query-Aware Multi-Agent Retrieval System for Novelty-Driven Scientific Discovery}
+
+\author{
+	\IEEEauthorblockN{Utsav Chatterjee}
+	\IEEEauthorblockA{
+		Department of Artificial Intelligence \& Data Science\\
+		Reva University\\
+		Email: utsavchatterjee741@gmail.com
+	}
+	\and
+	\IEEEauthorblockN{Prof. Kiran Kumar A}
+	\IEEEauthorblockA{
+		Department of Artificial Intelligence \& Data Science\\
+		Reva University\\
+		Email: mentor@email.com
+	}
+}
+\begin{document}
+	
+	\maketitle
+	
+	\begin{abstract}
+		Retrieval systems based on semantic similarity improve access to scientific literature, but they often return papers that are topically close yet repetitive. This limits their usefulness in exploratory research, where diversity and novelty matter as much as relevance. This paper presents NOVAGENT, a query-aware multi-agent retrieval system that combines semantic similarity, recency, method overlap, and graph-based centrality within a novelty-aware ranking function. The system is evaluated on a dataset of 574 research papers collected from the arXiv API. Experimental results show that while baseline methods may achieve higher scores on some queries, they often produce more redundant outputs. NOVAGENT provides a more balanced ranking by reducing overlap and improving diversity across a wider range of queries. The findings suggest that retrieval quality for research discovery should be measured by a balance of relevance, novelty, and result variety rather than similarity alone.
+	\end{abstract}
+	
+	\section{Introduction}
+	Research paper search has become more difficult as the volume of published work continues to grow. Many retrieval systems still rely on keyword matching or similarity in embedding space, which can identify relevant documents but often return papers that are closely related to one another. In practice, this makes it harder for a researcher to explore alternative approaches, compare methods, or identify gaps in the literature.
+	
+	Dense retrieval methods such as Sentence-BERT \cite{sbert} improve contextual matching by mapping text into semantic vector space. However, a high similarity score does not always mean that the retrieved set is useful for exploratory search. In many cases, the top-ranked results are repetitive, and the system does not explicitly account for novelty or structural importance.
+	
+	NOVAGENT is designed to address this gap. It combines semantic relevance with additional signals such as recency, method overlap, and citation-based centrality. A redundancy penalty is included to reduce repeated results and encourage broader coverage of the topic. The aim of the system is not to maximize similarity alone, but to produce a more balanced set of papers for research discovery.
+	
+	\section{Related Work}
+	Sentence-BERT \cite{sbert} and dense passage retrieval \cite{dpr} have shown that embedding-based methods can outperform simple keyword matching for semantic retrieval tasks. These methods improve relevance, but they do not directly control redundancy in the returned results.
+	
+	Graph-based ranking methods such as PageRank \cite{pagerank} model structural importance in citation networks and provide another useful signal for ranking papers. Other work on citation trajectories \cite{citation} and graph neural networks \cite{gnn} highlights the value of structure-aware analysis in scientific search.
+	
+	Recent work has also explored novelty, multi-agent reasoning, and scientific evaluation \cite{novelty,multiagent,grapheval,sciknow}. However, most of these approaches treat relevance, diversity, and novelty as separate concerns. NOVAGENT combines them in a single retrieval pipeline, with the goal of improving the usefulness of ranked research results.
+	
+	\section{Methodology}
+	
+	\subsection{System Overview}
+	The system has three main stages. First, research papers are collected from the arXiv API \cite{arxiv_api} and stored locally. Second, paper titles and abstracts are converted into embeddings using Sentence-BERT and indexed using FAISS \cite{faiss}. Third, the retrieved results are re-ranked using a multi-agent scoring function that considers semantic similarity, recency, method overlap, and redundancy.
+	
+	\subsection{Scoring Function}
+	The final score is computed as:
+	
+	\begin{equation}
+		Score = 0.5S + 0.2R + 0.1O - 0.2N
+	\end{equation}
+	
+	where $S$ is semantic similarity, $R$ is recency, $O$ is method overlap, and $N$ is redundancy penalty.
+	
+	Semantic similarity captures how well a paper matches the query. Recency gives higher weight to more recent work. Method overlap measures how similar the techniques are between the query and the paper. The redundancy term penalizes papers that are too similar to the rest of the retrieved set.
+	
+	\subsection{Ablation Study}
+	To understand the role of each component, we also evaluate the model in stages: semantic only, semantic with recency, semantic with overlap, and the full NOVAGENT model. This helps show how each term affects the final ranking.
+	
+	\section{Experimental Setup}
+	The dataset contains 574 research papers collected through controlled queries to the arXiv API. The same dataset is used for all methods to keep the comparison fair.
+	
+	Three retrieval methods are compared:
+	\begin{itemize}
+		\item TF-IDF baseline
+		\item Semantic baseline
+		\item NOVAGENT
+	\end{itemize}
+	
+	The evaluation focuses on diversity, redundancy, and a final score computed from those two measures. To make the comparison more representative, experiments are carried out over 18 queries covering different research themes such as graph learning, healthcare, time series, NLP, computer vision, and recommendation systems.
+	
+	\section{Results}
+	
+	\subsection{Final Score Comparison}
+	
+	\begin{table}[h]
+		\centering
+		\caption{Final score comparison across models}
+		\begin{tabular}{lccc}
+			\toprule
+			Query & TF-IDF & Semantic & NOVAGENT \\
+			\midrule
+			graph neural networks & 0.010 & -0.030 & 0.030 \\
+			deep learning healthcare & 0.183 & 0.004 & 0.163 \\
+			time series forecasting & 0.109 & 0.113 & 0.131 \\
+			natural language processing transformers & 0.334 & 0.063 & 0.128 \\
+			computer vision object detection & 0.110 & 0.154 & 0.121 \\
+			reinforcement learning robotics & 0.029 & 0.050 & 0.186 \\
+			AI in climate prediction & 0.307 & 0.245 & 0.219 \\
+			machine learning finance risk prediction & 0.325 & 0.165 & 0.298 \\
+			AI for medical diagnosis & 0.254 & 0.128 & 0.207 \\
+			attention mechanisms neural networks & 0.080 & 0.070 & 0.095 \\
+			unsupervised learning clustering methods & 0.143 & 0.060 & 0.192 \\
+			transfer learning applications & 0.147 & 0.115 & 0.140 \\
+			explainable AI methods & 0.074 & -0.080 & 0.045 \\
+			federated learning privacy & -0.028 & -0.120 & -0.081 \\
+			multimodal deep learning & 0.085 & 0.063 & 0.100 \\
+			big data analytics frameworks & 0.133 & 0.055 & 0.166 \\
+			distributed machine learning systems & 0.255 & 0.129 & 0.248 \\
+			graph-based recommendation systems & 0.135 & 0.110 & -0.006 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.48\textwidth]{finalscore.png}
+		\caption{Final score comparison across models}
+	\end{figure}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.48\textwidth]{final_score_bar.png}
+		\caption{Final score comparison using bar chart}
+	\end{figure}
+	
+	The final score graphs show that no single method dominates all queries. TF-IDF performs well when the query terms closely match the document vocabulary. Semantic search improves contextual matching, but its results are often clustered and repetitive. NOVAGENT is more stable across the query set and avoids extreme drops in performance. In some cases it matches the best baseline, and in others it performs slightly lower while producing a less redundant result set.
+	
+	\subsection{Diversity and Redundancy Analysis}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.48\textwidth]{diversity.png}
+		\caption{Diversity comparison across models}
+	\end{figure}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.48\textwidth]{redundency.png}
+		\caption{Redundancy comparison across models}
+	\end{figure}
+	
+	The diversity graph shows that TF-IDF can achieve high diversity in some keyword-heavy queries, but the effect is uneven. Semantic search tends to produce lower diversity because many retrieved papers are semantically close to one another. NOVAGENT gives a more balanced spread across queries, which is useful when the goal is to explore a topic rather than retrieve near-duplicates.
+	
+	The redundancy graph shows the opposite trend. Semantic search often returns the most overlapping result sets. TF-IDF sometimes has lower redundancy, but this depends heavily on query wording. NOVAGENT reduces redundancy more consistently by penalizing repeated patterns in the ranked output. This makes the result set more useful for literature review and exploratory search.
+	
+	\subsection{Ablation Study}
+	
+	
+	
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\caption{Ablation study on scoring components}
+		\resizebox{\columnwidth}{!}{
+			\begin{tabular}{lcccc}
+				\hline
+				Query & Semantic & +Recency & +Overlap & Full \\
+				\hline
+				GNN & 0.370 & 0.397 & 0.387 & 0.430 \\
+				DL Healthcare & 0.404 & 0.508 & 0.487 & 0.563 \\
+				Time Series & 0.513 & 0.514 & 0.483 & 0.531 \\
+				NLP Transf. & 0.463 & 0.488 & 0.488 & 0.528 \\
+				CV Obj. Det. & 0.554 & 0.569 & 0.406 & 0.521 \\
+				RL Robotics & 0.450 & 0.622 & 0.480 & 0.586 \\
+				Climate AI & 0.645 & 0.603 & 0.600 & 0.619 \\
+				Finance ML & 0.565 & 0.682 & 0.636 & 0.698 \\
+				Medical AI & 0.528 & 0.607 & 0.562 & 0.607 \\
+				Attention & 0.470 & 0.525 & 0.495 & 0.495 \\
+				Clustering & 0.460 & 0.516 & 0.592 & 0.592 \\
+				Transfer Lrn. & 0.515 & 0.509 & 0.481 & 0.540 \\
+				Explainable AI & 0.320 & 0.511 & 0.343 & 0.445 \\
+				Federated & 0.280 & 0.319 & 0.284 & 0.319 \\
+				Multimodal & 0.463 & 0.494 & 0.537 & 0.500 \\
+				Big Data & 0.455 & 0.626 & 0.566 & 0.566 \\
+				Distributed ML & 0.529 & 0.628 & 0.648 & 0.648 \\
+				Graph Rec. & 0.510 & 0.488 & 0.388 & 0.394 \\
+				\hline
+			\end{tabular}
+		}
+	\end{table}
+	
+	The ablation results show that the semantic-only variant is the weakest of the four configurations. Adding recency improves the score in many cases, especially for applied domains where publication time matters. Including method overlap adds another layer of filtering, although the gain is not uniform across queries. The full NOVAGENT model gives the most balanced behavior overall, showing that the different components contribute to ranking quality in complementary ways.
+	
+	\section{Conclusion}
+	This paper presented NOVAGENT, a query-aware retrieval system designed to reduce redundancy in research paper search. The system combines semantic similarity with recency, method overlap, and structural importance to produce a more balanced ranking of papers.
+	
+	The evaluation shows that baseline methods can still perform well in individual cases, especially when the query matches the document vocabulary closely. However, they often return highly overlapping results. NOVAGENT addresses this limitation by explicitly penalizing redundancy and promoting broader coverage of the topic.
+	
+	The overall results suggest that research retrieval should not be judged by similarity alone. A useful system must also support diversity and novelty. Future work will focus on improving overlap estimation and extending the evaluation to larger datasets.
+	
+	\balance
+	
+	\begin{thebibliography}{00}
+		
+		\bibitem{arxiv_api}
+		arXiv, ``arXiv API User Manual.'' [Online]. Available: https://info.arxiv.org/help/api/user-manual.html
+		
+		\bibitem{faiss}
+		M. Douze et al., ``The Faiss library,'' 2025.
+		
+		\bibitem{pagerank}
+		L. Page, S. Brin, R. Motwani, and T. Winograd, ``The PageRank citation ranking: Bringing order to the web,'' 1999.
+		
+		\bibitem{semantic1}
+		A. Duhan et al., ``Semantic Search and Recommendation Algorithm,'' 2024.
+		
+		\bibitem{semantic2}
+		K. Farivar, ``Semantic Search for Information Retrieval,'' 2025.
+		
+		\bibitem{sciknow}
+		K. Feng et al., ``SciKnowEval,'' 2025.
+		
+		\bibitem{novelty}
+		Y. Xiang et al., ``Beyond Pairwise Distance,'' 2020.
+		
+		\bibitem{gnn}
+		J. Zhou et al., ``Graph neural networks: A review of methods and applications,'' 2020.
+		
+		\bibitem{citation}
+		D. Mohapatra et al., ``Modeling Citation Trajectories of Scientific Papers,'' 2020.
+		
+		\bibitem{dpr}
+		V. Karpukhin et al., ``Dense Passage Retrieval for Open-Domain Question Answering,'' 2020.
+		
+		\bibitem{sbert}
+		N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' 2019.
+		
+		\bibitem{grapheval}
+		T. Feng et al., ``GraphEval: A Lightweight Graph-Based LLM Framework for Idea Evaluation,'' 2025.
+		
+		\bibitem{multiagent}
+		A. Krishna et al., ``A Collaborative Multi-Agent LLM Approach for Knowledge Graph Curation and Query from Multi-Modal Data Sources,'' 2025.
+		
+	\end{thebibliography}
+	
+\end{document}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVAGENT — AI-powered research paper search engine with semantic scoring and visual paper mapping.">
+  <title>NOVAGENT — Research Paper Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+
+  <nav class="nav">
+    <div class="nav-logo"><div class="nav-logo-dot"></div> NOVAGENT</div>
+    <div class="nav-links">
+      <div class="nav-link active" data-view="search">Explore</div>
+      <div class="nav-link">Library</div>
+      <div class="nav-link">Benchmarks</div>
+      <div class="nav-link">History</div>
+    </div>
+    <div class="nav-right">
+      <div class="search-mini-wrap">
+        <form class="search-mini" id="nav-search-form">
+          <span class="search-icon">🔍</span>
+          <input id="nav-search-input" class="search-mini-input" placeholder="Search research papers..." autocomplete="off" />
+        </form>
+      </div>
+      <button class="theme-btn" id="theme-toggle" title="Switch theme">☾</button>
+      <div class="nav-avatar">UC</div>
+    </div>
+  </nav>
+
+  <!-- HOME VIEW -->
+  <div id="home-view" class="view section-active">
+    <div class="hero">
+      <div class="hero-badge"><span class="badge-dot"></span> AI-Powered Research Discovery Platform</div>
+      <h1 class="hero-title">Search smarter, <em>not harder</em></h1>
+      <p class="hero-sub">Access millions of peer-reviewed papers with an AI-native search engine designed to understand research context and methodology.</p>
+      <div class="search-wrap">
+        <form class="search-box" id="hero-search-form">
+          <span class="search-icon">🔍</span>
+          <input id="hero-input" class="search-input" placeholder="Find research papers on any topic..." autocomplete="off" />
+          <button type="submit" class="search-btn">Search All</button>
+        </form>
+      </div>
+      <div class="search-hints">
+        <div class="hint-chip" data-query="Transformers in NLP">Transformers</div>
+        <div class="hint-chip" data-query="Graph neural networks">Graph Neural Networks</div>
+        <div class="hint-chip" data-query="Semantic search using embeddings">Semantic Search</div>
+        <div class="hint-chip" data-query="Large language models">Large Language Models</div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h2 class="features-heading">Precision tools for the modern researcher</h2>
+      <p class="features-sub">Move beyond simple keyword matching. NOVAGENT understands the underlying methodology and data structures of your research field.</p>
+      <div class="features-grid">
+        <div class="feature-card feature-large">
+          <div class="feature-card-top">
+            <div class="feature-icon">🗺</div>
+            <div><div class="feature-title">Visual paper map</div>
+            <div class="feature-subtitle">Spatial relationship analysis</div></div>
+          </div>
+          <div class="feature-graph-preview" id="preview-canvas-wrap"><canvas id="previewCanvas"></canvas></div>
+          <div class="feature-desc">Explore the intellectual landscape through interactive citation clusters. Discover hidden connections between distant research methodologies.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">Smart ranking</div>
+          <div class="feature-desc">Proprietary algorithms prioritize papers based on methodology strength, citation velocity, and semantic relevance rather than just raw counts.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <div class="feature-title">Citation links</div>
+          <div class="feature-desc">Instant, verified links to full texts across open-access repositories and institutional databases.</div>
+        </div>
+        <div class="feature-card feature-accent">
+          <div class="feature-icon">✨</div>
+          <div class="feature-title">Diversity filtering</div>
+          <div class="feature-desc">Reduce echo chambers by filtering for diverse geographic sources, novel methodologies, and contrasting findings.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-cta">
+      <h2>Ready to redefine your workflow?</h2>
+      <p>Join thousands of researchers at top institutions who are already using NOVAGENT to accelerate their discovery cycle.</p>
+      <div class="cta-buttons">
+        <button class="cta-btn primary" id="cta-start-btn">Get Started for Free</button>
+        <button class="cta-btn secondary">Schedule a Demo</button>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-brand">NOVAGENT</div>
+        <div class="footer-copy">© 2024 NOVAGENT Research Labs. All rights reserved.</div>
+        <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">API Documentation</a><a href="#">Contact Support</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS VIEW (3-column Stitch layout) -->
+  <div id="results-view" class="view section-hidden">
+    <div class="results-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <div class="left-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-icon">✦</div>
+          <div class="sidebar-label">Project Workspace</div>
+          <div class="sidebar-sublabel">Deep Analysis Mode</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-heading">NAVIGATION</div>
+          <div class="sidebar-nav-item active" data-nav="map">🗺 Similarity Map</div>
+          <div class="sidebar-nav-item" data-nav="abstracts">📄 Abstracts</div>
+          <div class="sidebar-nav-item" data-nav="citations"><span id="citation-count">99</span> Citations</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-heading">FILTERS</div>
+          <div class="filter-group">
+            <div class="filter-label">Year Range</div>
+            <input type="range" class="filter-range" id="year-range" min="2010" max="2026" value="2015">
+            <div class="range-row"><span>2010</span><span id="year-val">2015</span><span>2026</span></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label">Topic Cluster</div>
+            <div class="filter-chips">
+              <div class="filter-chip on">Neural Nets</div>
+              <div class="filter-chip">NLP</div>
+              <div class="filter-chip">Transformers</div>
+            </div>
+          </div>
+        </div>
+        <button class="export-btn">📋 Export Bibliography</button>
+      </div>
+
+      <!-- CENTER: GRAPH -->
+      <div class="center-panel">
+        <div class="query-origin" id="query-origin">
+          <div class="query-origin-label">Query Origin</div>
+          <div class="query-origin-text" id="query-text">"Search query here"</div>
+        </div>
+        <div class="graph-canvas-wrap" id="canvas-container">
+          <canvas id="graphCanvas"></canvas>
+        </div>
+        <!-- Selected paper popup -->
+        <div class="selected-popup section-hidden" id="selected-popup">
+          <button class="popup-close" id="popup-close">✕</button>
+          <div class="popup-label">SELECTED PAPER</div>
+          <div class="popup-title" id="popup-title">Title</div>
+          <div class="popup-abstract" id="popup-abstract">Abstract...</div>
+          <div class="popup-meta">
+            <span class="popup-tag" id="popup-score">Score: 0</span>
+            <span class="popup-tag" id="popup-citations">0 Citations</span>
+            <a class="popup-link" id="popup-fulltext" href="#" target="_blank">Full Text →</a>
+          </div>
+        </div>
+        <div class="graph-controls">
+          <button class="graph-ctrl-btn" title="Zoom in">🔍+</button>
+          <button class="graph-ctrl-btn" title="Zoom out">🔍-</button>
+          <button class="graph-ctrl-btn" title="Reset">↻</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: PAPER LIST -->
+      <div class="right-panel">
+        <div class="right-header">
+          <div class="right-title">Top Matches (<span id="match-count">0</span>)</div>
+          <select class="sort-select" id="sort-select">
+            <option value="final_score">Relevance</option>
+            <option value="semantic_score">Semantic</option>
+            <option value="recency_score">Newest</option>
+          </select>
+        </div>
+        <div id="loading-state" class="state-msg section-hidden"><div class="spinner"></div><div>Searching...</div></div>
+        <div id="empty-state" class="state-msg section-hidden"><div class="empty-icon">📂</div><div>No papers found.</div></div>
+        <div class="paper-list" id="paper-list"></div>
+      </div>
+
+    </div>
+    <div class="results-footer">
+      <div class="footer-brand">NOVAGENT</div>
+      <span>© 2024 NOVAGENT Research Labs. All rights reserved.</span>
+      <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">API Documentation</a><a href="#">Contact Support</a></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

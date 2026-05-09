@@ -1,0 +1,64 @@
+[
+  {
+    "name": "GET /",
+    "status": "PASS",
+    "time": 0.04,
+    "detail": {
+      "message": "NOVAGENT is running!"
+    }
+  },
+  {
+    "name": "GET /count",
+    "status": "PASS",
+    "time": 0.05,
+    "detail": "838 papers in DB"
+  },
+  {
+    "name": "GET /semantic_search",
+    "status": "PASS",
+    "time": 47.62,
+    "detail": "5 papers. Top: Deep learning for time series classification"
+  },
+  {
+    "name": "GET /novagent_search",
+    "status": "PASS",
+    "time": 46.56,
+    "detail": "5 papers returned"
+  },
+  {
+    "name": "GET /graph_data",
+    "status": "FAIL",
+    "time": 0,
+    "detail": "HTTPConnectionPool(host='127.0.0.1', port=8001): Read timed out. (read timeout=60)"
+  },
+  {
+    "name": "GET /graph_data distance ordering",
+    "status": "PASS",
+    "time": 59.26,
+    "detail": "All 10 nodes have correct distance = 1 - final_score"
+  },
+  {
+    "name": "GET /search (arXiv)",
+    "status": "PASS",
+    "time": 1.24,
+    "detail": "10 papers from arXiv, all have abstracts"
+  },
+  {
+    "name": "GET /centrality",
+    "status": "PASS",
+    "time": 2.32,
+    "detail": "Centrality returned: <class 'dict'>"
+  },
+  {
+    "name": "Semantic: no ghost papers",
+    "status": "FAIL",
+    "time": 0,
+    "detail": "HTTPConnectionPool(host='127.0.0.1', port=8001): Read timed out. (read timeout=60)"
+  },
+  {
+    "name": "CORS headers",
+    "status": "FAIL",
+    "time": 0,
+    "detail": "CORS header: http://localhost:8080"
+  }
+]

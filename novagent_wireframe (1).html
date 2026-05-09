@@ -1,0 +1,517 @@
+
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #f1efe9;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1917;
+    --text2: #5f5e5a;
+    --text3: #888780;
+    --accent: #185FA5;
+    --accent-bg: #E6F1FB;
+    --accent-text: #0C447C;
+    --tag-bg: #EEF6FF;
+    --node-high: #1D9E75;
+    --node-mid: #378ADD;
+    --node-low: #D85A30;
+    --node-center: #534AB7;
+    --pill-border: rgba(0,0,0,0.12);
+  }
+  [data-theme="dark"] {
+    --bg: #1c1b19;
+    --surface: #26251f;
+    --surface2: #2e2d27;
+    --border: rgba(255,255,255,0.1);
+    --border2: rgba(255,255,255,0.18);
+    --text: #f0ede5;
+    --text2: #b4b2a9;
+    --text3: #888780;
+    --accent: #5BA3E8;
+    --accent-bg: #0c2540;
+    --accent-text: #B5D4F4;
+    --tag-bg: #0c2540;
+    --node-high: #1D9E75;
+    --node-mid: #378ADD;
+    --node-low: #D85A30;
+    --node-center: #7F77DD;
+    --pill-border: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; }
+
+  .page { min-height: 100vh; background: var(--bg); }
+
+  /* NAV */
+  .nav { background: var(--surface); border-bottom: 0.5px solid var(--border); display: flex; align-items: center; padding: 0 24px; height: 52px; gap: 24px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+  .nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--node-center); }
+  .nav-links { display: flex; gap: 4px; margin-left: 8px; }
+  .nav-link { padding: 5px 10px; border-radius: 6px; font-size: 13px; color: var(--text2); cursor: pointer; transition: background 0.15s; }
+  .nav-link:hover, .nav-link.active { background: var(--surface2); color: var(--text); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .theme-btn { width: 32px; height: 32px; border-radius: 8px; border: 0.5px solid var(--border); background: var(--surface2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text2); }
+  .theme-btn:hover { background: var(--border); }
+  .nav-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-bg); color: var(--accent-text); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+  /* HERO */
+  .hero { padding: 64px 24px 48px; text-align: center; max-width: 680px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-bg); color: var(--accent-text); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 500; margin-bottom: 20px; }
+  .hero-title { font-size: 32px; font-weight: 600; color: var(--text); letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 12px; }
+  .hero-sub { font-size: 15px; color: var(--text2); line-height: 1.6; margin-bottom: 32px; }
+
+  /* SEARCH BAR */
+  .search-wrap { max-width: 620px; margin: 0 auto 16px; }
+  .search-box { display: flex; align-items: center; background: var(--surface); border: 1.5px solid var(--border2); border-radius: 12px; padding: 10px 16px; gap: 10px; transition: border-color 0.15s; }
+  .search-box:focus-within { border-color: var(--accent); }
+  .search-icon { color: var(--text3); font-size: 16px; }
+  .search-input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+  .search-input::placeholder { color: var(--text3); }
+  .search-btn { background: var(--accent); color: white; border: none; border-radius: 8px; padding: 6px 16px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .search-btn:hover { opacity: 0.9; }
+  .search-hints { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .hint-chip { padding: 4px 10px; border-radius: 20px; border: 0.5px solid var(--pill-border); font-size: 12px; color: var(--text2); cursor: pointer; background: var(--surface); }
+  .hint-chip:hover { background: var(--surface2); color: var(--text); }
+
+  /* RESULTS SECTION */
+  .results-section { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: gap; }
+  .results-title { font-size: 14px; color: var(--text2); }
+  .results-title strong { color: var(--text); }
+  .view-tabs { display: flex; background: var(--surface2); border-radius: 8px; padding: 2px; gap: 2px; }
+  .view-tab { padding: 4px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; color: var(--text2); }
+  .view-tab.active { background: var(--surface); color: var(--text); font-weight: 500; }
+
+  /* LAYOUT GRID */
+  .results-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; }
+
+  /* GRAPH PANEL */
+  .graph-panel { background: var(--surface); border: 0.5px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .graph-header { padding: 14px 16px 10px; border-bottom: 0.5px solid var(--border); }
+  .graph-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .graph-sub { font-size: 11px; color: var(--text3); }
+  .graph-canvas-wrap { position: relative; width: 100%; }
+  .graph-canvas-wrap canvas { display: block; width: 100%; }
+  .graph-legend { display: flex; gap: 16px; padding: 10px 16px 14px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text2); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 12px; }
+
+  /* FILTER CARD */
+  .filter-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .filter-title { font-size: 12px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .filter-group { margin-bottom: 12px; }
+  .filter-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .filter-chip { padding: 3px 8px; border-radius: 6px; border: 0.5px solid var(--pill-border); font-size: 11px; color: var(--text2); cursor: pointer; background: transparent; }
+  .filter-chip.on { background: var(--accent-bg); color: var(--accent-text); border-color: transparent; }
+  .filter-range { width: 100%; }
+  .range-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  /* PAPER CARDS */
+  .paper-list { display: flex; flex-direction: column; gap: 10px; }
+  .paper-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; position: relative; }
+  .paper-card:hover, .paper-card.selected { border-color: var(--accent); }
+  .paper-card.selected { background: var(--accent-bg); }
+  .paper-rank { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .rank-high { background: #E1F5EE; color: #085041; }
+  .rank-mid { background: #E6F1FB; color: #0C447C; }
+  .rank-low { background: #FAECE7; color: #712B13; }
+  [data-theme="dark"] .rank-high { background: #085041; color: #9FE1CB; }
+  [data-theme="dark"] .rank-mid { background: #042C53; color: #B5D4F4; }
+  [data-theme="dark"] .rank-low { background: #4A1B0C; color: #F5C4B3; }
+  .paper-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 5px; padding-right: 28px; line-height: 1.4; }
+  .paper-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .paper-year { font-size: 11px; color: var(--text3); }
+  .paper-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text3); }
+  .paper-venue { font-size: 11px; color: var(--text3); }
+  .paper-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  .paper-tag { padding: 2px 7px; border-radius: 5px; font-size: 10px; background: var(--tag-bg); color: var(--accent-text); }
+  .paper-score-bar { height: 3px; border-radius: 2px; background: var(--surface2); overflow: hidden; }
+  .paper-score-fill { height: 100%; border-radius: 2px; background: var(--node-high); }
+  .score-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+  /* SELECTED DETAIL */
+  .detail-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 14px; padding: 16px; }
+  .detail-label { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .detail-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+  .detail-abstract { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .score-item { background: var(--surface2); border-radius: 8px; padding: 8px 10px; }
+  .score-name { font-size: 10px; color: var(--text3); margin-bottom: 2px; }
+  .score-val { font-size: 16px; font-weight: 600; color: var(--text); }
+  .detail-actions { display: flex; gap: 8px; }
+  .detail-btn { flex: 1; padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; text-align: center; }
+  .detail-btn.primary { background: var(--accent); color: white; border: none; }
+  .detail-btn.secondary { background: transparent; border: 0.5px solid var(--border2); color: var(--text); }
+
+  .section-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  @media (max-width: 800px) {
+    .results-grid { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+</style>
+
+<div class="page" id="app" data-theme="light">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">NOVAGENT — Research Paper Finder with visual similarity map</h2>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      NOVAGENT
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active">Search papers</div>
+      <div class="nav-link">My saved papers</div>
+      <div class="nav-link">Citation map</div>
+      <div class="nav-link">About</div>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">☀</button>
+      <div class="nav-avatar">UC</div>
+    </div>
+  </nav>
+
+  <!-- HOME STATE -->
+  <div id="home-view">
+    <div class="hero">
+      <div class="hero-badge">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--node-high);display:inline-block;"></span>
+        Find research papers that actually matter to you
+      </div>
+      <div class="hero-title">Search smarter,<br>not harder</div>
+      <div class="hero-sub">Type what you're looking for in plain English. We'll find the most useful papers and show you how they connect to each other.</div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="hero-input" class="search-input" placeholder="e.g. how do transformers work in NLP?" />
+          <button class="search-btn" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+      <div class="search-hints">
+        <div class="hint-chip" onclick="fillSearch('graph neural networks for citation analysis')">Graph neural networks</div>
+        <div class="hint-chip" onclick="fillSearch('semantic search using embeddings')">Semantic search</div>
+        <div class="hint-chip" onclick="fillSearch('multi-agent systems for information retrieval')">Multi-agent retrieval</div>
+        <div class="hint-chip" onclick="fillSearch('novelty detection in research papers')">Novelty detection</div>
+      </div>
+    </div>
+
+    <!-- FEATURE CARDS -->
+    <div style="max-width:900px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+      <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:20px;">
+        <div style="font-size:20px;margin-bottom:10px;">🗺</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;">Visual paper map</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.5;">See which papers are closest to your search — no need to read them all first.</div>
+      </div>
+      <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:20px;">
+        <div style="font-size:20px;margin-bottom:10px;">🤖</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;">Smart ranking</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.5;">Results are ranked by relevance, freshness, and how unique each paper is.</div>
+      </div>
+      <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:20px;">
+        <div style="font-size:20px;margin-bottom:10px;">🔗</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;">Citation links</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.5;">Discover which papers influenced each other through citation connections.</div>
+      </div>
+      <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:20px;">
+        <div style="font-size:20px;margin-bottom:10px;">✨</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px;">No duplicates</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.5;">We filter out papers that say the same thing so you get varied, useful results.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS STATE -->
+  <div id="results-view" style="display:none;">
+    <div style="background:var(--surface);border-bottom:0.5px solid var(--border);padding:12px 24px;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <div class="search-box" style="max-width:640px;">
+          <span class="search-icon">🔍</span>
+          <input id="results-input" class="search-input" value="multi-agent systems for research retrieval" />
+          <button class="search-btn" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-section" style="padding-top:16px;">
+      <div class="results-header">
+        <div class="results-title">Showing <strong>18 papers</strong> for "multi-agent systems for research retrieval"</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="view-tabs">
+            <div class="view-tab active">Map + List</div>
+            <div class="view-tab">List only</div>
+          </div>
+          <select style="font-size:12px;padding:4px 8px;border-radius:7px;border:0.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;">
+            <option>Sort: Best match</option>
+            <option>Sort: Most cited</option>
+            <option>Sort: Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <!-- MAIN: graph + papers -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+
+          <!-- GRAPH PANEL -->
+          <div class="graph-panel">
+            <div class="graph-header">
+              <div class="graph-title">Paper similarity map</div>
+              <div class="graph-sub">Closer to center = more relevant to your search. Lines show citation links between papers.</div>
+            </div>
+            <div class="graph-canvas-wrap">
+              <canvas id="graphCanvas" height="340"></canvas>
+            </div>
+            <div class="graph-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--node-center);"></div> Your search query</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--node-high);"></div> Very relevant</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--node-mid);"></div> Somewhat relevant</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--node-low);"></div> Less relevant</div>
+              <div class="legend-item" style="gap:8px;"><div style="width:20px;height:1px;background:var(--border2);display:inline-block;vertical-align:middle;"></div> Citation link</div>
+            </div>
+          </div>
+
+          <!-- PAPER LIST -->
+          <div class="paper-list" id="paper-list">
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+          <!-- FILTERS -->
+          <div class="filter-card">
+            <div class="filter-title">Narrow results</div>
+            <div class="filter-group">
+              <div class="filter-label">Published between</div>
+              <input type="range" class="filter-range" min="2010" max="2025" value="2018" style="width:100%;">
+              <div class="range-row"><span>2010</span><span id="year-val">from 2018</span><span>2025</span></div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-label">Topic area</div>
+              <div class="filter-chips">
+                <div class="filter-chip on">All topics</div>
+                <div class="filter-chip">NLP</div>
+                <div class="filter-chip">Search systems</div>
+                <div class="filter-chip">Graphs</div>
+                <div class="filter-chip">Deep learning</div>
+                <div class="filter-chip">Multi-agent</div>
+              </div>
+            </div>
+            <div class="filter-group" style="margin-bottom:0;">
+              <div class="filter-label">Show only</div>
+              <div class="filter-chips">
+                <div class="filter-chip">Highly cited</div>
+                <div class="filter-chip">Open access</div>
+                <div class="filter-chip">From 2023+</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELECTED DETAIL -->
+          <div class="detail-card" id="detail-panel">
+            <div class="detail-label">Click any paper to preview</div>
+            <div style="font-size:12px;color:var(--text3);line-height:1.5;">Select a paper from the list or map to see its details, abstract, and relevance breakdown here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const papers = [
+  { id:1, title:"Multi-agent query processing for large-scale information retrieval", year:2023, venue:"NeurIPS", tags:["Multi-agent","IR"], score:0.94, rel:"high", x:0.18, y:0.22 },
+  { id:2, title:"Semantic embeddings with FAISS for scalable paper search", year:2022, venue:"SIGIR", tags:["Embeddings","FAISS"], score:0.89, rel:"high", x:0.28, y:0.35 },
+  { id:3, title:"Graph-based novelty detection in citation networks", year:2023, venue:"ACL", tags:["Graphs","Novelty"], score:0.85, rel:"high", x:0.22, y:0.48 },
+  { id:4, title:"Sentence-BERT: sentence embeddings using Siamese networks", year:2019, venue:"EMNLP", tags:["BERT","NLP"], score:0.81, rel:"mid", x:0.42, y:0.20 },
+  { id:5, title:"PageRank applied to citation importance scoring", year:2020, venue:"ISWC", tags:["PageRank","Graphs"], score:0.77, rel:"mid", x:0.38, y:0.58 },
+  { id:6, title:"Transformer attention mechanisms for document ranking", year:2021, venue:"WWW", tags:["Transformers","Ranking"], score:0.73, rel:"mid", x:0.55, y:0.35 },
+  { id:7, title:"TF-IDF vs. neural retrieval: a comparative study", year:2020, venue:"ECIR", tags:["TF-IDF","Retrieval"], score:0.65, rel:"mid", x:0.60, y:0.65 },
+  { id:8, title:"Knowledge graphs for academic literature discovery", year:2022, venue:"ESWC", tags:["Knowledge graphs"], score:0.58, rel:"low", x:0.72, y:0.28 },
+  { id:9, title:"Dense retrieval for open-domain question answering", year:2021, venue:"ACL", tags:["Dense retrieval"], score:0.54, rel:"low", x:0.76, y:0.55 },
+  { id:10, title:"Diversity-aware ranking in information retrieval", year:2022, venue:"SIGIR", tags:["Diversity","Ranking"], score:0.51, rel:"low", x:0.80, y:0.72 },
+];
+
+const abstracts = [
+  "This paper introduces a multi-agent framework where specialized agents collaboratively process complex information retrieval queries. Each agent handles a distinct aspect such as semantic matching, recency scoring, and diversity — yielding more balanced and relevant results than single-model approaches.",
+  "We present an efficient semantic search system built on top of FAISS vector indexing and Sentence-BERT embeddings. Our system achieves sub-millisecond retrieval over 1 million academic papers, with strong performance on standard IR benchmarks.",
+  "We propose a novelty detection mechanism that combines graph centrality with embedding similarity to reduce redundancy in research paper recommendations. Experiments on citation graphs from Semantic Scholar demonstrate improved diversity over semantic-only baselines.",
+];
+
+const edges = [[1,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[3,9],[7,10],[2,5]];
+
+let selectedId = null;
+let isDark = false;
+
+function toggleTheme() {
+  isDark = !isDark;
+  document.getElementById('app').setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.querySelector('.theme-btn').textContent = isDark ? '☾' : '☀';
+  drawGraph();
+}
+
+function fillSearch(q) {
+  document.getElementById('hero-input').value = q;
+  doSearch();
+}
+
+function doSearch() {
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('results-view').style.display = 'block';
+  renderPapers();
+  setTimeout(drawGraph, 50);
+}
+
+function renderPapers() {
+  const list = document.getElementById('paper-list');
+  list.innerHTML = papers.slice(0,6).map((p,i) => {
+    const rankClass = p.rel === 'high' ? 'rank-high' : p.rel === 'mid' ? 'rank-mid' : 'rank-low';
+    const fillW = Math.round(p.score * 100);
+    return `<div class="paper-card" id="card-${p.id}" onclick="selectPaper(${p.id})">
+      <div class="paper-rank ${rankClass}">${i+1}</div>
+      <div class="paper-title">${p.title}</div>
+      <div class="paper-meta">
+        <span class="paper-year">${p.year}</span>
+        <div class="paper-dot"></div>
+        <span class="paper-venue">${p.venue}</span>
+      </div>
+      <div class="paper-tags">${p.tags.map(t=>`<span class="paper-tag">${t}</span>`).join('')}</div>
+      <div class="paper-score-bar"><div class="paper-score-fill" style="width:${fillW}%;background:${p.rel==='high'?'var(--node-high)':p.rel==='mid'?'var(--node-mid)':'var(--node-low)'};"></div></div>
+      <div class="score-label"><span>Match score</span><span>${fillW}%</span></div>
+    </div>`;
+  }).join('');
+}
+
+function selectPaper(id) {
+  selectedId = id;
+  document.querySelectorAll('.paper-card').forEach(c => c.classList.remove('selected'));
+  const card = document.getElementById('card-'+id);
+  if(card) card.classList.add('selected');
+  const p = papers.find(x => x.id === id);
+  if(!p) return;
+  const absIdx = Math.min(p.id - 1, abstracts.length - 1);
+  const abs = abstracts[absIdx] || abstracts[0];
+  const sem = Math.round(p.score * 100);
+  const rec = Math.round(60 + Math.random() * 35);
+  const nov = Math.round(55 + Math.random() * 40);
+  const cit = Math.round(50 + Math.random() * 45);
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="detail-label">Selected paper</div>
+    <div class="detail-title">${p.title}</div>
+    <div class="detail-abstract">${abs}</div>
+    <div class="score-grid">
+      <div class="score-item"><div class="score-name">Relevance</div><div class="score-val" style="color:var(--node-high);">${sem}%</div></div>
+      <div class="score-item"><div class="score-name">Freshness</div><div class="score-val">${rec}%</div></div>
+      <div class="score-item"><div class="score-name">Uniqueness</div><div class="score-val">${nov}%</div></div>
+      <div class="score-item"><div class="score-name">Influence</div><div class="score-val">${cit}%</div></div>
+    </div>
+    <div class="detail-actions">
+      <div class="detail-btn primary">Open paper</div>
+      <div class="detail-btn secondary">Save</div>
+    </div>`;
+  drawGraph();
+}
+
+function drawGraph() {
+  const canvas = document.getElementById('graphCanvas');
+  if(!canvas) return;
+  const w = canvas.offsetWidth || 700;
+  canvas.width = w;
+  canvas.height = 340;
+  const ctx = canvas.getContext('2d');
+  const dark = isDark;
+  ctx.clearRect(0, 0, w, 340);
+  const bg = dark ? '#26251f' : '#ffffff';
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, 340);
+  const cx = w * 0.12, cy = 170;
+
+  function getColor(rel, alpha) {
+    if(rel==='high') return `rgba(29,158,117,${alpha})`;
+    if(rel==='mid') return `rgba(55,138,221,${alpha})`;
+    return `rgba(216,90,48,${alpha})`;
+  }
+  const border = dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+  const textColor = dark ? '#b4b2a9' : '#5f5e5a';
+
+  function nodePos(p) {
+    return { x: cx + p.x * (w - cx - 30), y: 20 + p.y * 300 };
+  }
+
+  ctx.lineWidth = 0.8;
+  edges.forEach(([a,b]) => {
+    const pa = papers.find(p=>p.id===a), pb = papers.find(p=>p.id===b);
+    if(!pa||!pb) return;
+    const pa_pos = nodePos(pa), pb_pos = nodePos(pb);
+    ctx.beginPath();
+    ctx.moveTo(pa_pos.x, pa_pos.y);
+    ctx.lineTo(pb_pos.x, pb_pos.y);
+    ctx.strokeStyle = dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)';
+    ctx.stroke();
+  });
+
+  papers.forEach(p => {
+    const pos = nodePos(p);
+    const r = p.rel==='high' ? 9 : p.rel==='mid' ? 7 : 5.5;
+    const isSelected = p.id === selectedId;
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, r + (isSelected ? 3 : 0), 0, Math.PI*2);
+    ctx.fillStyle = getColor(p.rel, isSelected ? 1 : 0.85);
+    ctx.fill();
+    if(isSelected) {
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, r+6, 0, Math.PI*2);
+      ctx.strokeStyle = getColor(p.rel, 0.4);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
+    if(p.rel==='high') {
+      ctx.font = `500 10px -apple-system,sans-serif`;
+      ctx.fillStyle = textColor;
+      ctx.fillText(p.id, pos.x + r + 4, pos.y + 3);
+    }
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 13, 0, Math.PI*2);
+  ctx.fillStyle = dark ? '#7F77DD' : '#534AB7';
+  ctx.fill();
+  ctx.font = 'bold 9px -apple-system,sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('YOU', cx, cy);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.font = '10px -apple-system,sans-serif';
+  ctx.fillStyle = textColor;
+  ctx.fillText('← more relevant', cx + 8, 14);
+
+  const grad = ctx.createLinearGradient(cx, 0, w, 0);
+  grad.addColorStop(0, dark ? 'rgba(38,37,31,0)' : 'rgba(255,255,255,0)');
+  grad.addColorStop(1, dark ? 'rgba(38,37,31,0.5)' : 'rgba(255,255,255,0.5)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(cx, 0, w - cx, 340);
+}
+
+document.querySelector('input[type=range]').addEventListener('input', function() {
+  document.getElementById('year-val').textContent = 'from ' + this.value;
+});
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    const siblings = this.parentElement.querySelectorAll('.filter-chip');
+    siblings.forEach(s => s.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+window.addEventListener('resize', () => { if(document.getElementById('results-view').style.display !== 'none') drawGraph(); });
+</script>

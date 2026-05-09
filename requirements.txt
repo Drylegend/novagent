@@ -1,0 +1,22 @@
+# NOVAGENT — Core Backend
+fastapi
+uvicorn
+requests
+sqlalchemy
+pydantic
+python-dotenv
+lxml
+
+# NLP & Embeddings
+sentence-transformers
+faiss-cpu
+spacy
+torch
+
+# Graph Analysis
+networkx
+
+# Scientific Computing
+numpy
+scikit-learn
+scipy
