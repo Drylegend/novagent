@@ -1,6 +1,10 @@
 # Environment & secrets
 .env
 
+# Project documents (large PDFs/docs)
+Ieee paper/
+Papers/
+
 # Python
 venv/
 __pycache__/
